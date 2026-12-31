@@ -1,0 +1,29 @@
+alias rl, "raylib";
+alias gui, "raygui";
+// alias sql, "database/sql";
+// alias sqlite, "modernc.org/sqlite";
+
+import "codebase/player.asm2";
+import "codebase/control.asm2";
+import "std/text";
+
+var (
+  width, 1000;
+  height, 720;
+  title, "hallo";
+)
+
+rl.InitWindow(width, height, title);
+rl.SetTargetFPS(60);
+
+while!(not(rl.WindowShouldClose()), (
+  rl.BeginDrawing();
+  rl.ClearBackground(rl.White);
+  """
+  draw_player()
+  move_player()
+  """, run;
+  rl.EndDrawing();
+));
+
+rl.CloseWindow();
